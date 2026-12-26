@@ -11,32 +11,35 @@
 - JWT (python-jose) + bcrypt
 
 ## Установка и запуск
-
 1. Клонируйте репозиторий и перейдите в папку проекта:
 ```bash
-git clone <ССЫЛКА_НА_ТВОЙ_РЕПОЗИТОРИЙ>
+git clone <(https://github.com/yridut1337/online-store-api-praktika.git)>
 cd shop_api
-
-## 2. Создайте и активируйте виртуальное окружение:
-
+```
+2. Создайте и активируйте виртуальное окружение:
+```bash
 python -m venv venv
+```
 # Windows:
+```bash
 venv\Scripts\activate
+```
 # macOS / Linux:
+```bash
 source venv/bin/activate
-
+```
 3. Установите зависимости:
-
+```bash
 pip install -r requirements.txt
-
+```
 4. Загрузите тестовые категории и товары:
-
+```bash
 python seed.py
-
+```
 5. Запустите сервер:
-
+```bash
 python -m uvicorn main:app --reload
-
+```
 6. Откройте документацию Swagger UI в браузере:
 
 http://127.0.0.1:8000/docs

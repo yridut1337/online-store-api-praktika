@@ -1,0 +1,66 @@
+# Online Store REST API
+
+Серверная часть интернет-магазина на базе **FastAPI**, **SQLAlchemy** и **SQLite**.  
+Реализованы регистрация и JWT-авторизация, каталог товаров с поиском и фильтрацией, корзина с расчётом суммы на сервере, оформление заказов с фиксацией цен на момент покупки и история заказов.
+
+## Стек технологий
+- Python 3.10+
+- FastAPI
+- SQLAlchemy + SQLite
+- Pydantic
+- JWT (python-jose) + bcrypt
+
+## Установка и запуск
+
+1. Клонируйте репозиторий и перейдите в папку проекта:
+```bash
+git clone <ССЫЛКА_НА_ТВОЙ_РЕПОЗИТОРИЙ>
+cd shop_api
+
+1 Создайте и активируйте виртуальное окружение:
+
+python -m venv venv
+# Windows:
+venv\Scripts\activate
+# macOS / Linux:
+source venv/bin/activate
+
+2 Установите зависимости:
+
+pip install -r requirements.txt
+
+3 Загрузите тестовые категории и товары:
+
+python seed.py
+
+4 Запустите сервер:
+
+python -m uvicorn main:app --reload
+
+5 Откройте документацию Swagger UI в браузере:
+
+http://127.0.0.1:8000/docs
+Спецификация OpenAPI (JSON): http://127.0.0.1:8000/openapi.json (также сохранена в файле openapi.json).
+
+6 Основные эндпоинты
+
+Auth
+POST /auth/register — регистрация пользователя
+POST /auth/login — авторизация (получение JWT-токена)
+
+Catalog
+GET /categories — список категорий
+POST /categories — создание категории
+GET /products — список товаров (параметры search и category_id)
+GET /products/{product_id} — просмотр товара
+POST /products — создание товара
+PATCH /products/{product_id} — обновление товара (например, цены)
+
+Cart (требуется авторизация)
+GET /cart — просмотр корзины и расчёт итоговой стоимости на сервере
+POST /cart/items — добавление товара в корзину
+DELETE /cart/items/{item_id} — удаление позиции из корзины
+
+Orders (требуется авторизация)
+POST /orders — оформление заказа (фиксация цен price_at_purchase, очистка корзины)
+GET /orders — история заказов текущего пользователя

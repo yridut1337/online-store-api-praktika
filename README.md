@@ -17,7 +17,7 @@
 git clone <ССЫЛКА_НА_ТВОЙ_РЕПОЗИТОРИЙ>
 cd shop_api
 
-1 Создайте и активируйте виртуальное окружение:
+2. Создайте и активируйте виртуальное окружение:
 
 python -m venv venv
 # Windows:
@@ -25,24 +25,24 @@ venv\Scripts\activate
 # macOS / Linux:
 source venv/bin/activate
 
-2 Установите зависимости:
+3. Установите зависимости:
 
 pip install -r requirements.txt
 
-3 Загрузите тестовые категории и товары:
+4. Загрузите тестовые категории и товары:
 
 python seed.py
 
-4 Запустите сервер:
+5. Запустите сервер:
 
 python -m uvicorn main:app --reload
 
-5 Откройте документацию Swagger UI в браузере:
+6. Откройте документацию Swagger UI в браузере:
 
 http://127.0.0.1:8000/docs
 Спецификация OpenAPI (JSON): http://127.0.0.1:8000/openapi.json (также сохранена в файле openapi.json).
 
-6 Основные эндпоинты
+7. Основные эндпоинты
 
 Auth
 POST /auth/register — регистрация пользователя

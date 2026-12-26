@@ -13,8 +13,8 @@
 ## Установка и запуск
 1. Клонируйте репозиторий и перейдите в папку проекта:
 ```bash
-git clone <(https://github.com/yridut1337/online-store-api-praktika.git)>
-cd shop_api
+git clone https://github.com/yridut1337/online-store-api-praktika.git
+cd online-store-api-praktika
 ```
 2. Создайте и активируйте виртуальное окружение:
 ```bash
@@ -41,12 +41,12 @@ python seed.py
 python -m uvicorn main:app --reload
 ```
 6. Откройте документацию Swagger UI в браузере:
-```bash
+
 http://127.0.0.1:8000/docs
 Спецификация OpenAPI (JSON): http://127.0.0.1:8000/openapi.json (также сохранена в файле openapi.json).
-```
+
 7. Основные эндпоинты
-```bash
+
 - Auth
 - POST /auth/register — регистрация пользователя
 - POST /auth/login — авторизация (получение JWT-токена)
@@ -67,4 +67,3 @@ http://127.0.0.1:8000/docs
 - Orders (требуется авторизация)
 - POST /orders — оформление заказа (фиксация цен price_at_purchase, очистка корзины)
 - GET /orders — история заказов текущего пользователя
-```

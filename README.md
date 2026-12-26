@@ -11,56 +11,59 @@
 - JWT (python-jose) + bcrypt
 
 ## Установка и запуск
-
 1. Клонируйте репозиторий и перейдите в папку проекта:
 ```bash
-git clone <ССЫЛКА_НА_ТВОЙ_РЕПОЗИТОРИЙ>
-cd shop_api
-
-1 Создайте и активируйте виртуальное окружение:
-
+git clone https://github.com/yridut1337/online-store-api-praktika.git
+cd online-store-api-praktika
+```
+2. Создайте и активируйте виртуальное окружение:
+```bash
 python -m venv venv
-# Windows:
+```
+Windows:
+```bash
 venv\Scripts\activate
-# macOS / Linux:
+```
+macOS / Linux:
+```bash
 source venv/bin/activate
-
-2 Установите зависимости:
-
+```
+3. Установите зависимости:
+```bash
 pip install -r requirements.txt
-
-3 Загрузите тестовые категории и товары:
-
+```
+4. Загрузите тестовые категории и товары:
+```bash
 python seed.py
-
-4 Запустите сервер:
-
+```
+5. Запустите сервер:
+```bash
 python -m uvicorn main:app --reload
-
-5 Откройте документацию Swagger UI в браузере:
+```
+6. Откройте документацию Swagger UI в браузере:
 
 http://127.0.0.1:8000/docs
 Спецификация OpenAPI (JSON): http://127.0.0.1:8000/openapi.json (также сохранена в файле openapi.json).
 
-6 Основные эндпоинты
+7. Основные эндпоинты
 
-Auth
-POST /auth/register — регистрация пользователя
-POST /auth/login — авторизация (получение JWT-токена)
+- Auth
+- POST /auth/register — регистрация пользователя
+- POST /auth/login — авторизация (получение JWT-токена)
 
-Catalog
-GET /categories — список категорий
-POST /categories — создание категории
-GET /products — список товаров (параметры search и category_id)
-GET /products/{product_id} — просмотр товара
-POST /products — создание товара
-PATCH /products/{product_id} — обновление товара (например, цены)
+- Catalog
+- GET /categories — список категорий
+- POST /categories — создание категории
+- GET /products — список товаров (параметры search и category_id)
+- GET /products/{product_id} — просмотр товара
+- POST /products — создание товара
+- PATCH /products/{product_id} — обновление товара (например, цены)
 
-Cart (требуется авторизация)
-GET /cart — просмотр корзины и расчёт итоговой стоимости на сервере
-POST /cart/items — добавление товара в корзину
-DELETE /cart/items/{item_id} — удаление позиции из корзины
+- Cart (требуется авторизация)
+- GET /cart — просмотр корзины и расчёт итоговой стоимости на сервере
+- POST /cart/items — добавление товара в корзину
+- DELETE /cart/items/{item_id} — удаление позиции из корзины
 
-Orders (требуется авторизация)
-POST /orders — оформление заказа (фиксация цен price_at_purchase, очистка корзины)
-GET /orders — история заказов текущего пользователя
+- Orders (требуется авторизация)
+- POST /orders — оформление заказа (фиксация цен price_at_purchase, очистка корзины)
+- GET /orders — история заказов текущего пользователя
